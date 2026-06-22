@@ -1,0 +1,40 @@
+# Argument checks
+if [ $# -eq 0 ]
+  then
+    echo
+    echo "Please enter at least one argument -- the name of the workflow you want to create. Thanks!"
+    echo
+    exit 1
+fi
+if [ ! $# -eq 1 ]
+  then
+    echo
+    echo "Please enter only one argument -- the name of the workflow you want to create. Thanks!"
+    echo
+    exit 1
+fi
+
+# Make Directory for Workflow
+mkdir -p ~/Documents/WorkflowManagement/${1}
+
+# Setup config files for Workflow
+touch ~/Documents/WorkflowManagement/${1}/default-apps.txt
+touch ~/Documents/WorkflowManagement/${1}/default-url-list.txt
+touch ~/Documents/WorkflowManagement/${1}/iterm-config.txt
+touch ~/Documents/WorkflowManagement/${1}/init
+
+# Setup actual Workflow Service, enabling quick switching
+cp -R ~/Documents/WorkflowManagement/Setup/template.workflow ~/Documents/WorkflowManagement/${1}/${1}.workflow
+sed -i '' "s/replaceName/${1}/g" ~/Documents/WorkflowManagement/${1}/${1}.workflow/Contents/Info.plist
+sed -i '' "s/replaceName/${1}/g" ~/Documents/WorkflowManagement/${1}/${1}.workflow/Contents/document.wflow
+open ~/Documents/WorkflowManagement/${1}/${1}.workflow
+
+# Give Feedback
+echo
+echo
+echo "Created workflow '${1}'! Next steps to follow:"
+echo
+echo " - Your customised workflow has now been created and should now be visible in the app menu under {ApplicationNameInFocus}->Services. If your device supports a touch bar, the quick actions menu under the touch bar should also contain a shortcut to the workflow!"
+echo " - To set up the configuration of your workflow, navigate to ~/Documents/WorkflowManagement/${1}/ and edit the files present in that directory to configure the settings."
+echo
+echo
